@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart'; 
+import 'package:get/get.dart';
 import 'package:project_ta3/constants/app_color.dart';
 import 'package:project_ta3/controlles/auth_controllers.dart';
 import '../../components/button/default_button.dart';
@@ -41,25 +41,43 @@ class LoginPage extends StatelessWidget {
                 controller: authController.emailController,
               ),
 
-              // Input Password
-              LoginTextField(
-                hintText: 'Password',
-                prefixIcon: Icons.lock_outline,
-                isPassword: true,
-                controller: authController.passwordController,
+              // Input Password (Bungkus Obx supaya fitur Mata jalan)
+              Obx(
+                () => LoginTextField(
+                  hintText: 'Password',
+                  prefixIcon: Icons.lock_outline,
+                  isPassword: authController
+                      .isObscure
+                      .value, // Mengikuti status isObscure
+                  controller: authController.passwordController,
+                  // Menambahkan icon mata di sebelah kanan
+                  suffixIcon: IconButton(
+                    onPressed: () => authController.togglePasswordView(),
+                    icon: Icon(
+                      authController.isObscure.value
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
               ),
 
               const SizedBox(height: 40),
 
-              // Tombol Login
-              DefaultButton(
-                text: 'Login',
-                onPressed: () {
-                  authController.login();
-                },
+              // Tombol Login (Bungkus Obx supaya status Loading jalan)
+              Obx(
+                () => DefaultButton(
+                  text: authController.isLoading.value ? 'Loading...' : 'Login',
+                  onPressed: authController.isLoading.value
+                      ? () {} // Fungsi kosong saat loading agar tidak double klik
+                      : () {
+                          authController.login();
+                        },
+                ),
               ),
-              
-              // Bagian "Belum punya akun" sudah dihapus dari sini
+
+              const SizedBox(height: 20),
             ],
           ),
         ),

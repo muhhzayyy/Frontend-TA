@@ -4,8 +4,7 @@ allprojects {
         mavenCentral()
     }
 }
-
-val newBuildDir: Directory =
+val newBuildDir: Directory = 
     rootProject.layout.buildDirectory
         .dir("../../build")
         .get()
@@ -16,7 +15,7 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
-    project.evaluationDependsOn(":app")
+     project.evaluationDependsOn(":app")
 }
 
 tasks.register<Delete>("clean") {

@@ -4,52 +4,59 @@ class LoginTextField extends StatelessWidget {
   final String hintText;
   final IconData prefixIcon;
   final bool isPassword;
-  final TextEditingController? controller;
-  
-  // Tambahkan parameter ini untuk menghandle status mata password dari luar
-  final bool obscureText;
-  final VoidCallback? onSuffixIconPressed;
+  final TextEditingController controller;
+  final Widget? suffixIcon;
 
   const LoginTextField({
     super.key,
     required this.hintText,
     required this.prefixIcon,
     this.isPassword = false,
-    this.controller,
-    this.obscureText = true, // Default tertutup jika password
-    this.onSuffixIconPressed,
+    required this.controller,
+    this.suffixIcon,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 16),
+      margin: const EdgeInsets.only(bottom: 20),
       child: TextField(
         controller: controller,
-        // Gunakan parameter dari constructor
-        obscureText: isPassword ? obscureText : false,
+        obscureText: isPassword,
+        style: const TextStyle(fontSize: 16),
         decoration: InputDecoration(
           hintText: hintText,
-          prefixIcon: Icon(prefixIcon, color: const Color(0xFF8B2323)),
-          suffixIcon: isPassword
-              ? IconButton(
-                  icon: Icon(
-                    obscureText 
-                        ? Icons.visibility_off_outlined 
-                        : Icons.visibility_outlined,
-                    color: const Color(0xFF8B2323),
-                  ),
-                  onPressed: onSuffixIconPressed,
-                )
-              : null,
+          hintStyle: TextStyle(color: Colors.grey.shade500),
+
+          // 🔴 ICON KIRI
+          prefixIcon: Icon(prefixIcon, color: const Color(0xFF8B1E1E)),
+
+          // 👁 ICON KANAN (PASSWORD)
+          suffixIcon: suffixIcon,
+
+          filled: true,
+          fillColor: Colors.white,
+
+          // 🔥 Padding biar tinggi seperti gambar
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: 18,
+            horizontal: 10,
+          ),
+
+          // 🔴 BORDER NORMAL
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFF8B2323)),
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: Color(0xFF8B1E1E), width: 1.5),
           ),
+
+          // 🔴 BORDER SAAT DIKLIK
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Color(0xFF8B2323), width: 2),
+            borderRadius: BorderRadius.circular(15),
+            borderSide: const BorderSide(color: Color(0xFF8B1E1E), width: 2),
           ),
+
+          // 🔴 BORDER DEFAULT (backup)
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
         ),
       ),
     );

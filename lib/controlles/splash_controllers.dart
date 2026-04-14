@@ -1,18 +1,24 @@
 import 'package:get/get.dart';
-import '../routes/app_routes.dart';
+import 'package:project_ta3/routes/app_routes.dart';
 
 class SplashController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _startSplashScreen();
+    _goToNextPage();
   }
 
-  void _startSplashScreen() async {
-    // Tunggu selama 3 detik
-    await Future.delayed(const Duration(seconds: 3));
-    
-    // Pindah ke halaman login dan hapus splash dari history (agar tidak bisa back)
+  void _goToNextPage() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    // sementara langsung ke login
     Get.offAllNamed(AppRoutes.login);
+
+    // NANTI kalau ada login session:
+    // if (sudahLogin) {
+    //   Get.offAllNamed(AppRoutes.dashboard);
+    // } else {
+    //   Get.offAllNamed(AppRoutes.login);
+    // }
   }
 }
