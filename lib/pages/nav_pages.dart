@@ -1,30 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:project_ta3/constants/app_color.dart';
 import 'package:project_ta3/controlles/nav_controllers.dart';
-import 'dashboard_pages.dart';
+import 'package:project_ta3/pages/barang_pages.dart';
+import 'package:project_ta3/pages/dashboard_pages.dart';
+import 'package:project_ta3/pages/lapor_kerusakan_pages.dart';
+import 'package:project_ta3/pages/profile_page.dart';
+import 'package:project_ta3/pages/profile_pages.dart'; // ✅ 1. Pastikan import file profile-nya
 
 class MainNavPage extends StatelessWidget {
   MainNavPage({super.key});
 
   final controller = Get.put(MainNavController());
-
-  // List halaman yang akan ditampilkan
   final List<Widget> pages = [
-    DashboardPage(), // Pastikan di dalam DashboardPage() SUDAH TIDAK ADA bottomNavigationBar
-    const Center(child: Text("Halaman Barang")),
-    const Center(child: Text("Halaman Kerusakan")),
-    const Center(child: Text("Halaman Profile")),
+    DashboardPage(),
+    BarangPage(),
+    const LaporKerusakanPage(),
+    const ProfilePage(),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final Color primaryMaroon = const Color(0xFF8B1A1A); // Warna sesuai gambar
-
     return Obx(
       () => Scaffold(
         body: pages[controller.currentIndex.value],
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
+            color: AppColors.white,
             border: Border(
               top: BorderSide(color: Colors.grey.shade200, width: 1),
             ),
@@ -32,15 +34,13 @@ class MainNavPage extends StatelessWidget {
           child: BottomNavigationBar(
             currentIndex: controller.currentIndex.value,
             onTap: controller.changeIndex,
-            selectedItemColor: primaryMaroon,
-            unselectedItemColor: Colors.grey.shade400,
-            showSelectedLabels:
-                false, // Hilangkan label teks agar persis gambar
-            showUnselectedLabels:
-                false, // Hilangkan label teks agar persis gambar
+            selectedItemColor: AppColors.primary,
+            unselectedItemColor: AppColors.greyText,
+            showSelectedLabels: false,
+            showUnselectedLabels: false,
             type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
-            elevation: 0, // Dibuat datar
+            backgroundColor: AppColors.white,
+            elevation: 0,
             items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.home_filled, size: 28),

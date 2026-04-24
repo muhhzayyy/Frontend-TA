@@ -1,20 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:project_ta3/models/barang_models.dart';
 
 // --- 1. MODEL DATA ---
-class BarangModel {
-  final String status;
-  final String kode;
-  final String nama;
-  final String tanggal;
-
-  BarangModel({
-    required this.status,
-    required this.kode,
-    required this.nama,
-    required this.tanggal,
-  });
-}
 
 // --- 2. CONTROLLER (LOGIKA DATA) ---
 class DashboardController extends GetxController {
@@ -25,18 +13,27 @@ class DashboardController extends GetxController {
       kode: "#PJ-5001",
       nama: "Proyektor Epson EB-X400",
       tanggal: "25 Feb 2025",
+      kategori: '',
+      stock: 5,
+      lokasi: '',
     ),
     BarangModel(
       status: "Dipinjam",
       kode: "#PJ-5002",
       nama: "Karpet musholla",
       tanggal: "5 Mar 2025",
+      kategori: '',
+      stock: 5,
+      lokasi: '',
     ),
     BarangModel(
       status: "Terlambat",
       kode: "#PJ-5002",
       nama: "AC Portable 2 PK",
       tanggal: "1 Mar 2025",
+      kategori: '',
+      stock: 5,
+      lokasi: '',
     ),
   ].obs;
 

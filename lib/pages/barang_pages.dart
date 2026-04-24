@@ -1,57 +1,120 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:project_ta3/controlles/barang_controller.dart';
+import 'package:project_ta3/widgets/barang_card.dart';
 
 class BarangPage extends StatelessWidget {
-  const BarangPage({super.key});
+  final controller = Get.put(BarangController(), permanent: true);
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, String>> barangList = [
-      {"nama": "Camera canon g7x m5", "stok": "5", "lokasi": "Gudang A"},
-      {"nama": "Background kain hitam", "stok": "3", "lokasi": "Gudang B"},
-    ];
+    // 🎨 Definisi palet warna berdasarkan foto
+    const Color primaryRed = Color(0xFF91282D); // Merah Marun
+    const Color backgroundColor = Color(0xFFF5F5F5); // Abu-abu sangat muda
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Barang"), backgroundColor: Colors.red),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: barangList.length,
-        itemBuilder: (context, index) {
-          var item = barangList[index];
+      backgroundColor: backgroundColor,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              // 🔔 HEADER (Hanya Icon Notifikasi di Pojok Kanan)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Icon(
+                  Icons.notifications_none,
+                  color: primaryRed,
+                  size: 28,
+                ),
+              ),
 
-          return Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-              border: Border(left: BorderSide(color: Colors.red, width: 4)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item["nama"]!,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
+              SizedBox(height: 16),
+
+              // 🔍 SEARCH BAR
+              TextField(
+                onChanged: controller.setSearchQuery,
+                cursorColor: primaryRed,
+                decoration: InputDecoration(
+                  hintText: "Cari barang...",
+                  hintStyle: TextStyle(color: Colors.grey[600]),
+                  suffixIcon: Icon(Icons.search, color: primaryRed),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 15,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: primaryRed, width: 1.5),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: primaryRed, width: 2),
                   ),
                 ),
-                const SizedBox(height: 5),
-                Text("Stok: ${item["stok"]}"),
-                Text("Lokasi: ${item["lokasi"]}"),
-                const SizedBox(height: 10),
+              ),
 
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                  onPressed: () {
-                    // nanti bisa ke detail / pinjam
-                  },
-                  child: const Text("Pinjam"),
+              SizedBox(height: 20),
+
+              // 📂 CATEGORY TABS
+              Obx(
+                () => SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: controller.categories.map((cat) {
+                      final isActive = controller.selectedCategory.value == cat;
+
+                      return GestureDetector(
+                        onTap: () => controller.selectCategory(cat),
+                        child: Container(
+                          margin: EdgeInsets.only(right: 12),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isActive ? primaryRed : Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: primaryRed, width: 1.2),
+                          ),
+                          child: Text(
+                            cat,
+                            style: TextStyle(
+                              color: isActive ? Colors.white : primaryRed,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
                 ),
-              ],
-            ),
-          );
-        },
+              ),
+
+              SizedBox(height: 20),
+
+              // 📦 LIST BARANG
+              Expanded(
+                child: Obx(
+                  () => ListView.builder(
+                    itemCount: controller.filteredBarang.length,
+                    physics: BouncingScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      final barang = controller.filteredBarang[index];
+
+                      // Note: Pastikan BarangCard di file internal Anda juga
+                      // menggunakan primaryRed untuk teks dan bordernya.
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: BarangCard(barang: barang),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
